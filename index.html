@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mushroom Kingdom Archive — Super Mario Encyclopedia</title>
+    <meta
+      name="description"
+      content="The definitive encyclopedia for mainline Super Mario platformer games. Characters, Enemies, and Power-Ups from 1985 to 2023."
+    />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;900&family=Rubik:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="theme-modern">
+    <!-- Pixel Rain Canvas (Retro Mode Only) -->
+    <canvas id="pixel-rain" aria-hidden="true"></canvas>
+
+    <!-- ═══════════════════════════════════════════════════════
+       HEADER
+  ═══════════════════════════════════════════════════════ -->
+    <header role="banner">
+      <div class="header-inner">
+        <!-- Logo -->
+        <a href="#" class="logo" aria-label="Mushroom Kingdom Archive Home">
+          <span class="logo-icon" aria-hidden="true">🍄</span>
+          <div>
+            <span class="logo-text">MK Archive</span>
+            <span class="logo-sub">Mushroom Kingdom Archive</span>
+          </div>
+        </a>
+
+        <!-- Right Controls -->
+        <div style="display: flex; align-items: center; gap: 0.75rem">
+          <span class="era-badge" id="era-label" aria-live="polite"
+            >MODERN ERA</span
+          >
+
+          <button
+            id="btn-toggle-theme"
+            class="btn-time-travel"
+            aria-label="Toggle between Modern and Retro theme"
+            title="Switch between Modern and Retro theme"
+          >
+            <span class="btn-icon" aria-hidden="true">⏰</span>
+            <span>Time Travel</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════════════════════ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <div class="hero-icons" aria-hidden="true">
+          <span class="hero-icon-item">🍄</span>
+          <span class="hero-icon-item">⭐</span>
+          <span class="hero-icon-item">🌸</span>
+          <span class="hero-icon-item">🐢</span>
+          <span class="hero-icon-item">🎩</span>
+        </div>
+
+        <h1 class="hero-title" id="hero-title">Mushroom Kingdom Archive</h1>
+        <p class="hero-sub">
+          The definitive encyclopedia for mainline Super Mario platformer games
+          — from 8-bit pixels to breathtaking 3D worlds.
+        </p>
+
+        <!-- Search Bar -->
+        <div class="search-wrapper" role="search">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="Search characters, enemies, power-ups..."
+            aria-label="Search the encyclopedia"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <div class="search-actions">
+            <button
+              id="btn-search-api"
+              class="btn-search-api"
+              aria-label="Look up character via API"
+            >
+              🎮 API Lookup
+            </button>
+            <button
+              id="btn-search-clear"
+              class="btn-search-clear"
+              aria-label="Clear search"
+            >
+              ✕ Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- API Result Display -->
+        <div
+          id="api-result"
+          role="region"
+          aria-live="polite"
+          aria-label="API character result"
+        ></div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+       MAIN CONTENT
+  ═══════════════════════════════════════════════════════ -->
+    <main id="main-content" role="main">
+      <!-- Tab Navigation -->
+      <nav class="tabs-nav" role="tablist" aria-label="Encyclopedia sections">
+        <button
+          class="tab-btn"
+          role="tab"
+          data-tab="characters"
+          aria-selected="true"
+          aria-controls="panel-characters"
+        >
+          <span class="tab-icon" aria-hidden="true">🦸</span>Characters
+        </button>
+        <button
+          class="tab-btn"
+          role="tab"
+          data-tab="enemies"
+          aria-selected="false"
+          aria-controls="panel-enemies"
+        >
+          <span class="tab-icon" aria-hidden="true">👾</span>Bestiary
+        </button>
+        <button
+          class="tab-btn"
+          role="tab"
+          data-tab="powerups"
+          aria-selected="false"
+          aria-controls="panel-powerups"
+        >
+          <span class="tab-icon" aria-hidden="true">⭐</span>Power-Ups
+        </button>
+        <button
+          class="tab-btn"
+          role="tab"
+          data-tab="timeline"
+          aria-selected="false"
+          aria-controls="panel-timeline"
+        >
+          <span class="tab-icon" aria-hidden="true">📅</span>Timeline
+        </button>
+      </nav>
+
+      <!-- ── CHARACTERS PANEL ───────────────────────────────── -->
+      <section
+        id="panel-characters"
+        class="section-panel"
+        role="tabpanel"
+        aria-labelledby="tab-characters"
+      >
+        <div class="section-header">
+          <h2 class="section-title">🦸 Characters</h2>
+          <span class="section-count" id="char-count">6 entries</span>
+        </div>
+        <div
+          id="characters-grid"
+          class="cards-grid"
+          aria-label="Characters list"
+        >
+          <!-- Dynamically populated by main.js -->
+        </div>
+      </section>
+
+      <!-- ── ENEMIES / BESTIARY PANEL ───────────────────────── -->
+      <section
+        id="panel-enemies"
+        class="section-panel"
+        role="tabpanel"
+        aria-labelledby="tab-enemies"
+      >
+        <div class="section-header">
+          <h2 class="section-title">👾 Bestiary</h2>
+          <span class="section-count" id="enemy-count">6 entries</span>
+        </div>
+        <div id="enemies-grid" class="cards-grid" aria-label="Enemies list">
+          <!-- Dynamically populated by main.js -->
+        </div>
+      </section>
+
+      <!-- ── POWER-UPS PANEL ────────────────────────────────── -->
+      <section
+        id="panel-powerups"
+        class="section-panel"
+        role="tabpanel"
+        aria-labelledby="tab-powerups"
+      >
+        <div class="section-header">
+          <h2 class="section-title">⭐ Power-Ups</h2>
+          <span class="section-count" id="powerup-count">6 entries</span>
+        </div>
+        <div id="powerups-grid" class="cards-grid" aria-label="Power-Ups list">
+          <!-- Dynamically populated by main.js -->
+        </div>
+      </section>
+
+      <!-- ── TIMELINE PANEL ─────────────────────────────────── -->
+      <section
+        id="panel-timeline"
+        class="section-panel timeline-panel"
+        role="tabpanel"
+        aria-labelledby="tab-timeline"
+      >
+        <div class="section-header">
+          <h2 class="section-title">📅 Mainline Games Timeline</h2>
+          <span class="section-count">11 games</span>
+        </div>
+        <div
+          id="timeline-grid"
+          class="timeline-grid"
+          aria-label="Mainline Mario games timeline"
+        >
+          <!-- Dynamically populated by main.js -->
+        </div>
+      </section>
+    </main>
+
+    <!-- ═══════════════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════════════ -->
+    <footer role="contentinfo">
+      <div class="footer-inner">
+        <p class="footer-text">
+          🍄 <strong>Mushroom Kingdom Archive</strong> — A fan-made Super Mario
+          encyclopedia.<br />
+          All characters, names, and games are property of
+          <a
+            href="https://www.nintendo.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Nintendo</a
+          >.<br />
+          Built with ❤️ for neng N.
+        </p>
+      </div>
+    </footer>
+
+    <!-- ── LOCAL DATA DATABASE ──────────────────────────────── -->
+    <script src="js/data.js"></script>
+
+    <!-- ── MAIN APPLICATION LOGIC ──────────────────────────── -->
+    <script src="js/main.js"></script>
+  </body>
+</html>
